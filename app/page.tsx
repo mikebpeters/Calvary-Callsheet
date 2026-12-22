@@ -279,7 +279,9 @@ export default function HomePage() {
     effectiveRole === "ministry_leader";
 
   const canClaim =
-    effectiveRole === "volunteer" && !!currentVolunteer;
+    isSignedIn &&
+    !!currentVolunteer?.active &&
+    !!currentVolunteer?.user_id;
 
   const isFirstSunday =
     selectedSundayStr === toYmd(firstSunday);
